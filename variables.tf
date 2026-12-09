@@ -22,6 +22,10 @@ Optional:
             - ip_address_type (required)
         - ip_resource (optional, block):
             - ip_address (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -48,6 +52,11 @@ EOT
         ip_address = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
